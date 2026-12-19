@@ -21,6 +21,7 @@ import com.github.bmx666.appcachecleaner.const.Constant.Settings.CacheClean.Comp
 import com.github.bmx666.appcachecleaner.const.Constant.Settings.CacheClean.Companion.MIN_WAIT_CLEAR_CACHE_BUTTON_MS
 import com.github.bmx666.appcachecleaner.ui.compose.view.ExposedDropdownMenu
 import com.github.bmx666.appcachecleaner.ui.compose.view.SettingsGroup
+import com.github.bmx666.appcachecleaner.ui.compose.view.SettingsSwitch
 import com.github.bmx666.appcachecleaner.ui.compose.view.StepSlider
 import com.github.bmx666.appcachecleaner.ui.viewmodel.SettingsScenarioViewModel
 import com.github.bmx666.appcachecleaner.ui.viewmodel.SettingsTimeoutViewModel
@@ -43,10 +44,20 @@ internal fun SettingsScreenOther() {
         .maxWaitAccessibilityEventTimeout.collectAsState()
     val maxGoBackAfterApps by settingsTimeoutViewModel
         .maxGoBackAfterApps.collectAsState()
+    val turboMode = settingsTimeoutViewModel.turboMode.collectAsState()
 
     val effectiveMaxWaitAppTimeout = maxWaitAppTimeout ?: MAX_WAIT_APP_PERFORM_CLICK_MS
 
     SettingsGroup(resId = R.string.prefs_other) {
+
+        SettingsSwitch(
+            titleResId = R.string.prefs_title_turbo_mode,
+            summaryResId = R.string.prefs_summary_turbo_mode,
+            state = turboMode,
+            onClick = {
+                settingsTimeoutViewModel.setTurboMode(!(turboMode.value ?: false))
+            },
+        )
 
         ExposedDropdownMenu(
             state = settingsScenarioViewModel.scenario,
