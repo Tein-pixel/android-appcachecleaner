@@ -250,6 +250,21 @@ fun HomeScreen(
                 Spacer(modifier = Modifier.height(10.dp))
 
                 Button(
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = {
+                        cleanResultViewModel.resetTitle()
+                        if (onCheckPermission()) {
+                            val root = Constant.Navigation.PACKAGE_LIST
+                            val action = Constant.PackageListAction.USER_APPS
+                            navController.navigate(route = "$root/$action?quick=true")
+                        }
+                    },
+                    enabled = permissionCheckerIsReady,
+                ) {
+                    Text(text = stringResource(id = R.string.btn_quick_clean))
+                }
+
+                Button(
                     modifier = Modifier
                         .fillMaxWidth(),
                     onClick = {
