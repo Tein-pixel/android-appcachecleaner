@@ -221,7 +221,7 @@ class PackageListViewModel @Inject constructor(
         }
     }
 
-    fun loadUserApps() =
+    fun loadUserApps(autoSelect: Boolean = false) =
         process {
             processPackageList(
                 pkgList = packageSource.getInstalledApps(
@@ -234,7 +234,14 @@ class PackageListViewModel @Inject constructor(
                 hideIgnoredApps = userPrefFilterManager.hideIgnoredApps.firstOrNull(),
                 listOfIgnoredApps = userPrefFilterManager.listOfIgnoredApps.firstOrNull(),
             )
+            if (autoSelect) repo.checkVisible()
         }
+
+    fun getCheckedInSmartOrder(onReady: (List<String>) -> Unit) {
+        viewModelScope.launch {
+            onReady(repo.getCheckedSortedByCacheSize())
+        }
+    }
 
     fun loadSystemApps() =
         process {
