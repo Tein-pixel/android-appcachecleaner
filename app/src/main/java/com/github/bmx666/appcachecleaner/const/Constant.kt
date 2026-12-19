@@ -79,6 +79,7 @@ class Constant {
                 const val MAX_DELAY_FOR_NEXT_APP_MS = 10000
                 @IntRange(from = 0)
                 const val DEFAULT_DELAY_FOR_NEXT_APP_MS = 1000
+                const val DEFAULT_TURBO_MODE = false
                 @IntRange(from = 0)
                 const val DEFAULT_WAIT_ACCESSIBILITY_EVENT_MS = 2000
                 @IntRange(from = 0)
