@@ -89,6 +89,12 @@ class AccessibilityClearManager internal constructor(
     // above any real Settings back-stack depth accrued between go-back points.
     private val MAX_GO_BACK_TRIES = 16
 
+    private companion object {
+        const val TURBO_DELAY_BETWEEN_APPS_MS = 500
+        const val TURBO_CLEAR_BUTTON_WAIT_MS = 750
+        const val TURBO_ACCESSIBILITY_EVENT_WAIT_MS = 1500
+    }
+
     // Instance-scoped (was a companion static): per-manager clear scenario, rebuilt by
     // setSettings(). Keeping it on the instance removes cross-instance/rebind sharing.
     // Seeded from the injected [scenario] so tests can drive a known scenario without prefs.
@@ -167,17 +173,26 @@ class AccessibilityClearManager internal constructor(
             ExtraSearchTextHelper.getTextForForceStopDialogTitle(context)
         )
 
+        val turboMode = userPrefTimeoutManager.turboMode.first()
+        val configuredDelay = userPrefTimeoutManager.delayForNextAppTimeout.first()
+        val configuredClearButtonWait = userPrefTimeoutManager.maxWaitClearCacheButtonTimeout.first()
+        val configuredEventWait = userPrefTimeoutManager.maxWaitAccessibilityEventTimeout.first()
+
+        // Turbo reduces only the idle gaps and UI-discovery waits. The per-app
+        // timeout remains user-configured so slower devices do not skip valid screens.
         clearScenario.delayForNextAppTimeoutMs =
-            userPrefTimeoutManager.delayForNextAppTimeout.first()
+            if (turboMode) minOf(configuredDelay, TURBO_DELAY_BETWEEN_APPS_MS) else configuredDelay
 
         clearScenario.maxWaitAppTimeoutMs =
             userPrefTimeoutManager.maxWaitAppTimeout.first()
 
         clearScenario.maxWaitClearCacheButtonTimeoutMs =
-            userPrefTimeoutManager.maxWaitClearCacheButtonTimeout.first()
+            if (turboMode) minOf(configuredClearButtonWait, TURBO_CLEAR_BUTTON_WAIT_MS)
+            else configuredClearButtonWait
 
         clearScenario.maxWaitAccessibilityEventMs =
-            userPrefTimeoutManager.maxWaitAccessibilityEventTimeout.first()
+            if (turboMode) minOf(configuredEventWait, TURBO_ACCESSIBILITY_EVENT_WAIT_MS)
+            else configuredEventWait
 
         clearScenario.goBackAfterApps =
             userPrefTimeoutManager.maxGoBackAfterApps.first()
