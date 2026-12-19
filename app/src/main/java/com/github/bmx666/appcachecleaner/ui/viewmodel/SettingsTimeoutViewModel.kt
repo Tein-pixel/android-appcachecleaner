@@ -44,6 +44,13 @@ class SettingsTimeoutViewModel @Inject constructor(
             null
         )
 
+    val turboMode: StateFlow<Boolean?> =
+        userPrefTimeoutManager.turboMode.stateIn(
+            viewModelScope,
+            SharingStarted.Lazily,
+            null
+        )
+
     val maxGoBackAfterApps: StateFlow<Int?> =
         userPrefTimeoutManager.maxGoBackAfterApps.stateIn(
             viewModelScope,
@@ -58,6 +65,7 @@ class SettingsTimeoutViewModel @Inject constructor(
         maxWaitClearCacheButtonTimeout as StateFlow<Any?>,
         maxWaitAccessibilityEventTimeout as StateFlow<Any?>,
         maxGoBackAfterApps as StateFlow<Any?>,
+        turboMode as StateFlow<Any?>,
     )
 
     fun setDelayForNextAppTimeout(value: Int) {
@@ -81,6 +89,12 @@ class SettingsTimeoutViewModel @Inject constructor(
     fun setMaxWaitAccessibilityEventTimeout(value: Int) {
         viewModelScope.launch {
             userPrefTimeoutManager.setMaxWaitAccessibilityEventTimeout(value)
+        }
+    }
+
+    fun setTurboMode(enabled: Boolean) {
+        viewModelScope.launch {
+            userPrefTimeoutManager.setTurboMode(enabled)
         }
     }
 
