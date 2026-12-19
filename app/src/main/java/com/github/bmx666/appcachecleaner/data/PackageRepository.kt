@@ -145,6 +145,18 @@ class PackageRepository @Inject constructor(
         checkedNames.toSet()
     }
 
+    // Stable Smart Queue: process packages with the largest known cache first.
+    // Uses the full checked selection, not only the currently filtered screen.
+    suspend fun getCheckedSortedByCacheSize(): List<String> = mutex.withLock {
+        checkedNames.mapNotNull { index[it] }
+            .sortedWith(
+                compareByDescending<AppPackage> { it.cacheBytes }
+                    .thenBy { it.label.lowercase() }
+                    .thenBy { it.name }
+            )
+            .map { it.name }
+    }
+
     // ---- view spec (emit) ----
 
     suspend fun applySortByLabel() = mutex.withLock {
