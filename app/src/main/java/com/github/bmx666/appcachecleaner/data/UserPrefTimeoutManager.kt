@@ -5,7 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.migrations.SharedPreferencesMigration
 import androidx.datastore.migrations.SharedPreferencesView
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.boolPreferencesKey
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.github.bmx666.appcachecleaner.const.Constant.Settings.CacheClean.Companion.DEFAULT_DELAY_FOR_NEXT_APP_MS
@@ -51,7 +51,7 @@ class UserPrefTimeoutManager @Inject constructor(
             intPreferencesKey("max_wait_accessibility_event_timeout")
         private val KEY_MAX_GO_BACK_AFTER_APPS =
             intPreferencesKey("max_go_back_after_apps")
-        private val KEY_TURBO_MODE = boolPreferencesKey("turbo_mode")
+        private val KEY_TURBO_MODE = booleanPreferencesKey("turbo_mode")
 
         // Migration section
         object Migration {
