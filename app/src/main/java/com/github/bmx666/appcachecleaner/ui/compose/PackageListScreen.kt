@@ -64,6 +64,7 @@ internal fun PackageListScreen(
     localBroadcastManager: LocalBroadcastManagerActivityHelper,
     action: String?,
     name: String?,
+    quick: Boolean = false,
 ) {
     val context = LocalContext.current
     val appContext = LocalContext.current.applicationContext
@@ -84,11 +85,11 @@ internal fun PackageListScreen(
         else -> true
     }
 
-    LaunchedEffect(action) {
+    LaunchedEffect(action, quick) {
         packageListAction?.let { value ->
             when (value) {
                 Constant.PackageListAction.USER_APPS ->
-                    packageListViewModel.loadUserApps()
+                    packageListViewModel.loadUserApps(autoSelect = quick)
                 Constant.PackageListAction.SYSTEM_APPS ->
                     packageListViewModel.loadSystemApps()
                 Constant.PackageListAction.ALL_APPS ->
@@ -262,22 +263,24 @@ internal fun PackageListScreen(
                             Spacer(modifier = Modifier.padding(vertical = 8.dp))
                             FloatingActionButton(
                                 onClick = {
-                                    if (pkgListChecked.isNotEmpty()) {
-                                        val mutablePkgList = pkgListChecked.toMutableList()
-                                        mutablePkgList.apply {
-                                            // clear cache of app in the end to avoid issues
-                                            if (contains(context.packageName)) {
-                                                remove(context.packageName)
-                                                // cache dir is using for log file in debug version
-                                                // clean cache dir in release only
-                                                if (!BuildConfig.DEBUG)
-                                                    add(context.packageName)
+                                    packageListViewModel.getCheckedInSmartOrder { orderedPackages ->
+                                        if (orderedPackages.isNotEmpty()) {
+                                            val mutablePkgList = orderedPackages.toMutableList()
+                                            mutablePkgList.apply {
+                                                // clear cache of app in the end to avoid issues
+                                                if (contains(context.packageName)) {
+                                                    remove(context.packageName)
+                                                    // cache dir is using for log file in debug version
+                                                    // clean cache dir in release only
+                                                    if (!BuildConfig.DEBUG)
+                                                        add(context.packageName)
+                                                }
                                             }
+                                            localBroadcastManager.sendPackageListToClearCache(
+                                                mutablePkgList as ArrayList<String>)
                                         }
-                                        localBroadcastManager.sendPackageListToClearCache(
-                                            mutablePkgList as ArrayList<String>)
+                                        goBack(navController)
                                     }
-                                    goBack(navController)
                                 }
                             ) {
                                 Icon(
