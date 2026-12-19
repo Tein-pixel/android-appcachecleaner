@@ -68,7 +68,7 @@ fun AppScreen(
                 )
             }
             composable(
-                route = "${Constant.Navigation.PACKAGE_LIST}/{action}?name={name}",
+                route = "${Constant.Navigation.PACKAGE_LIST}/{action}?name={name}&quick={quick}",
                 arguments = listOf(
                     navArgument("action") {
                         type = NavType.StringType
@@ -77,15 +77,21 @@ fun AppScreen(
                         type = NavType.StringType
                         nullable = true
                     },
+                    navArgument("quick") {
+                        type = NavType.BoolType
+                        defaultValue = false
+                    },
                 ),
             ) { backStackEntry ->
                 val action = backStackEntry.arguments?.getString("action")
                 val name = backStackEntry.arguments?.getString("name")?.decode()
+                val quick = backStackEntry.arguments?.getBoolean("quick") ?: false
                 PackageListScreen(
                     navController = navController,
                     localBroadcastManager = localBroadcastManager,
                     action = action,
                     name = name,
+                    quick = quick,
                 )
             }
         }
