@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.migrations.SharedPreferencesMigration
 import androidx.datastore.migrations.SharedPreferencesView
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.boolPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.github.bmx666.appcachecleaner.const.Constant.Settings.CacheClean.Companion.DEFAULT_DELAY_FOR_NEXT_APP_MS
@@ -12,6 +13,7 @@ import com.github.bmx666.appcachecleaner.const.Constant.Settings.CacheClean.Comp
 import com.github.bmx666.appcachecleaner.const.Constant.Settings.CacheClean.Companion.DEFAULT_WAIT_ACCESSIBILITY_EVENT_MS
 import com.github.bmx666.appcachecleaner.const.Constant.Settings.CacheClean.Companion.DEFAULT_WAIT_APP_PERFORM_CLICK_MS
 import com.github.bmx666.appcachecleaner.const.Constant.Settings.CacheClean.Companion.DEFAULT_WAIT_CLEAR_CACHE_BUTTON_MS
+import com.github.bmx666.appcachecleaner.const.Constant.Settings.CacheClean.Companion.DEFAULT_TURBO_MODE
 import com.github.bmx666.appcachecleaner.const.Constant.Settings.CacheClean.Companion.MAX_DELAY_FOR_NEXT_APP_MS
 import com.github.bmx666.appcachecleaner.const.Constant.Settings.CacheClean.Companion.MAX_GO_BACK_AFTER_APPS
 import com.github.bmx666.appcachecleaner.const.Constant.Settings.CacheClean.Companion.MAX_WAIT_ACCESSIBILITY_EVENT_MS
@@ -27,6 +29,7 @@ import com.github.bmx666.appcachecleaner.util.setValue
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
 class UserPrefTimeoutManager @Inject constructor(
@@ -48,6 +51,7 @@ class UserPrefTimeoutManager @Inject constructor(
             intPreferencesKey("max_wait_accessibility_event_timeout")
         private val KEY_MAX_GO_BACK_AFTER_APPS =
             intPreferencesKey("max_go_back_after_apps")
+        private val KEY_TURBO_MODE = boolPreferencesKey("turbo_mode")
 
         // Migration section
         object Migration {
@@ -166,6 +170,10 @@ class UserPrefTimeoutManager @Inject constructor(
         MAX_WAIT_ACCESSIBILITY_EVENT_MS,
     )
 
+    val turboMode: Flow<Boolean> = dataStore.data.map { preferences ->
+        preferences[KEY_TURBO_MODE] ?: DEFAULT_TURBO_MODE
+    }
+
     val maxGoBackAfterApps: Flow<Int> = dataStore.data.getValue(
         KEY_MAX_GO_BACK_AFTER_APPS,
         DEFAULT_GO_BACK_AFTER_APPS,
@@ -220,6 +228,8 @@ class UserPrefTimeoutManager @Inject constructor(
             MIN_WAIT_ACCESSIBILITY_EVENT_MS,
             MAX_WAIT_ACCESSIBILITY_EVENT_MS)
     )
+
+    suspend fun setTurboMode(enabled: Boolean) = dataStore.setValue(KEY_TURBO_MODE, enabled)
 
     suspend fun setMaxGoBackAfterApps(value: Int) = dataStore.setValue(
         KEY_MAX_GO_BACK_AFTER_APPS,
