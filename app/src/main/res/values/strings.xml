@@ -324,6 +324,9 @@
     <string translatable="false" name="prefs_title_custom_list_remove">Remove</string>
     <string translatable="false" name="prefs_summary_custom_list_remove">Remove an existing custom list of apps</string>
     <string translatable="false" name="prefs_other">Other</string>
+    <string translatable="false" name="prefs_title_turbo_mode">Turbo mode</string>
+    <string translatable="false" name="prefs_summary_turbo_mode">Shortens delays between apps and speeds up Accessibility screen detection. Per-app safety timeout remains unchanged. Turn it off if your device misses screens.</string>
+    <string translatable="false" name="btn_quick_clean">Quick Clean · select user apps</string>
     <string translatable="false" name="prefs_title_delay_for_next_app_timeout">Timeout between apps - %.2fs</string>
     <string translatable="false" name="prefs_summary_delay_for_next_app_timeout">For older smartphones, it is advisable to increase the timeout between apps, as the Android System may cause interruptions</string>
     <string translatable="false" name="prefs_title_max_wait_app_timeout">Max. timeout per app - %.2fs</string>
