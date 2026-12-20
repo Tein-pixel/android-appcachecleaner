@@ -327,6 +327,23 @@
     <string translatable="false" name="prefs_title_turbo_mode">Turbo mode</string>
     <string translatable="false" name="prefs_summary_turbo_mode">Shortens delays between apps and speeds up Accessibility screen detection. Per-app safety timeout remains unchanged. Turn it off if your device misses screens.</string>
     <string translatable="false" name="btn_quick_clean">Quick Clean · select user apps</string>
+    <string name="btn_junk_cleaner">Temporary files &amp; logs</string>
+    <string name="junk_title">Temporary files &amp; logs</string>
+    <string name="junk_intro">Choose a folder you own to scan. Only old .tmp and .temp files are preselected. Log files always require manual review.</string>
+    <string name="junk_pick_folder">Choose folder</string>
+    <string name="junk_scan">Scan folder</string>
+    <string name="junk_folder_none">No folder selected</string>
+    <string name="junk_safe_section">Old temporary files · safe candidates</string>
+    <string name="junk_log_section">Log files · review manually</string>
+    <string name="junk_no_results">No matching files found in this folder.</string>
+    <string name="junk_scan_limit">Scan is limited to 4 folder levels and 2,000 entries to avoid slowing the phone.</string>
+    <string name="junk_access_note">This cannot access Android system logcat or other apps’ private data. It only scans the folder you select. Never delete a log you may still need.</string>
+    <string name="junk_delete_selected">Delete selected files</string>
+    <string name="junk_confirm_delete_title">Delete selected files?</string>
+    <string name="junk_confirm_delete_message">The selected files will be permanently deleted from the chosen folder.</string>
+    <string name="junk_deleted_count">Deleted %1$d file(s).</string>
+    <string name="junk_delete_failed">Some files could not be deleted. They may be in use or protected.</string>
+    <string name="junk_scan_failed">Could not scan this folder. Choose another folder or check its access.</string>
     <string translatable="false" name="prefs_title_delay_for_next_app_timeout">Timeout between apps - %.2fs</string>
     <string translatable="false" name="prefs_summary_delay_for_next_app_timeout">For older smartphones, it is advisable to increase the timeout between apps, as the Android System may cause interruptions</string>
     <string translatable="false" name="prefs_title_max_wait_app_timeout">Max. timeout per app - %.2fs</string>

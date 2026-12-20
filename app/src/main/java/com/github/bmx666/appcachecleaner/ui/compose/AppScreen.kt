@@ -56,6 +56,9 @@ fun AppScreen(
                     cleanResultViewModel = cleanResultViewModel,
                 )
             }
+            composable(Constant.Navigation.JUNK_CLEANER.name) {
+                JunkCleanerScreen(navController = navController)
+            }
             composable(Constant.Navigation.HELP.name) {
                 HelpScreen(
                     navController = navController,

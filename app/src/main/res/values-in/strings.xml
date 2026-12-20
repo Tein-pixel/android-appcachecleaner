@@ -356,4 +356,21 @@
     <string name="contrast_title" msgid="6885768151336508075">"Kontras"</string>
     <string name="dark_theme_main_switch_title" msgid="4045147031947562280">"Gunakan Tema gelap"</string>
     <string name="force_stop_dlg_title" msgid="86745852555490146">"Paksa berhenti?"</string>
+    <string name="btn_junk_cleaner">File sementara &amp; log</string>
+    <string name="junk_title">Pembersih file sementara &amp; log</string>
+    <string name="junk_intro">Pilih folder milikmu untuk dipindai. Hanya file .tmp dan .temp lama yang ditandai otomatis. File log selalu perlu ditinjau manual.</string>
+    <string name="junk_pick_folder">Pilih folder</string>
+    <string name="junk_scan">Pindai folder</string>
+    <string name="junk_folder_none">Belum ada folder dipilih</string>
+    <string name="junk_safe_section">File sementara lama · kandidat aman</string>
+    <string name="junk_log_section">File log · tinjau manual</string>
+    <string name="junk_no_results">Tidak ditemukan file yang cocok di folder ini.</string>
+    <string name="junk_scan_limit">Pemindaian dibatasi hingga 4 tingkat folder dan 2.000 entri agar HP tidak melambat.</string>
+    <string name="junk_access_note">Fitur ini tidak dapat mengakses logcat sistem atau data privat aplikasi lain. Pemindaian hanya mencakup folder yang kamu pilih. Jangan hapus log yang mungkin masih dibutuhkan.</string>
+    <string name="junk_delete_selected">Hapus file terpilih</string>
+    <string name="junk_confirm_delete_title">Hapus file terpilih?</string>
+    <string name="junk_confirm_delete_message">File yang dipilih akan dihapus permanen dari folder tersebut.</string>
+    <string name="junk_deleted_count">Berhasil menghapus %1$d file.</string>
+    <string name="junk_delete_failed">Sebagian file tidak dapat dihapus. File mungkin sedang digunakan atau dilindungi.</string>
+    <string name="junk_scan_failed">Folder tidak dapat dipindai. Pilih folder lain atau periksa izinnya.</string>
 </resources>

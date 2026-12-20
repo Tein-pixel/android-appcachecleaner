@@ -75,8 +75,8 @@ kotlin {
             applicationId = "com.github.bmx666.appcachecleaner"
             minSdk = libs.versions.android.minSdk.get().toInt()
 
-            versionCode = 111
-            versionName = "2.3.2"
+            versionCode = 112
+            versionName = "2.3.3"
 
             testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         }
@@ -271,6 +271,7 @@ dependencies {
     // =========================================================================
     // Primary Jetpack Compose runtime UI dependencies, Navigation, and Image Loading
     implementation(libs.bundles.compose.core)
+    implementation(libs.androidx.documentfile)
     // Local data storage management engine
     implementation(libs.bundles.datastore)
 

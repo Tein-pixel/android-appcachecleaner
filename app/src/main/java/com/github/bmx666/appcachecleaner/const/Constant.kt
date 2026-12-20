@@ -190,5 +190,6 @@ class Constant {
         HELP,
         SETTINGS,
         PACKAGE_LIST,
+        JUNK_CLEANER,
     }
 }

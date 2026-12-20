@@ -265,6 +265,13 @@ fun HomeScreen(
                 }
 
                 Button(
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = { navController.navigate(Constant.Navigation.JUNK_CLEANER.name) },
+                ) {
+                    Text(text = stringResource(id = R.string.btn_junk_cleaner))
+                }
+
+                Button(
                     modifier = Modifier
                         .fillMaxWidth(),
                     onClick = {
